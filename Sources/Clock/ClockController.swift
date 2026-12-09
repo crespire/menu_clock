@@ -74,7 +74,8 @@ final class ClockController: NSObject {
 
         let system = item("System Time Zone (\(TimeZone.current.identifier))", zone: nil)
         menu.addItem(system)
-        menu.addItem(item("UTC", zone: "UTC"))
+        // Not "UTC": Foundation turns that identifier into "GMT", and the title would read GMT.
+        menu.addItem(item("UTC", zone: "Etc/UTC"))
         menu.addItem(.separator())
 
         for (region, identifiers) in zonesByRegion() {
