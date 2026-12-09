@@ -20,11 +20,11 @@ final class ClockController: NSObject {
     override init() {
         zoneIdentifier = UserDefaults.standard.string(forKey: Self.zoneDefaultsKey)
         super.init()
-        // Matches the system menu bar clock: "Wed Dec 9 14:30". A localized
-        // template would add a comma or "at", so only the time part is localized:
-        // "j" picks 12- or 24-hour from the user's settings.
+        // Follows the system menu bar clock ("Wed Dec 9 14:30") and adds the zone
+        // ("PST"). A localized template would add a comma or "at", so only the
+        // time part is localized: "j" picks 12- or 24-hour from the user's settings.
         let time = DateFormatter.dateFormat(fromTemplate: "jmm", options: 0, locale: .current) ?? "HH:mm"
-        formatter.dateFormat = "EEE MMM d \(time)"
+        formatter.dateFormat = "EEE MMM d \(time) zzz"
         statusItem.button?.font = .monospacedDigitSystemFont(ofSize: 0, weight: .regular)
         applyZone()
         observeClockChanges()
