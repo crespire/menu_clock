@@ -60,12 +60,23 @@ Hold ⌘ and drag the clock to a new position. macOS keeps the position after a 
 
 ## Settings
 
-The app keeps the time zone choice in `~/Library/Preferences/com.crespire.menuclock.plist`. To remove the app and its settings:
+The app keeps the time zone choice in `~/Library/Preferences/com.crespire.menuclock.plist`.
+
+## Remove
+
+macOS does not remove an app's login item or settings when the app goes to the Trash. To remove the app and both of them:
+
+1. Choose Open at Login from the clock's menu, so that it has no checkmark. This removes the login item.
+2. Quit Menu Clock from its menu (⌘Q).
+3. Remove the app and its settings:
 
 ```sh
 rm -rf "/Applications/Menu Clock.app"
 defaults delete com.crespire.menuclock
+rm -f ~/Library/Preferences/com.crespire.menuclock.plist
 ```
+
+`defaults delete` removes the settings, but the empty file can stay until the next login; the last command removes it.
 
 ## Limits
 
