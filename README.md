@@ -1,4 +1,4 @@
-# Clock
+# Menu Clock
 
 A macOS menu bar app that shows the date and time in a time zone you choose, in the same format as the system clock: `Wed Dec 9 14:30 UTC`.
 
@@ -26,43 +26,43 @@ This runs the program without the app bundle. The clock appears in the menu bar 
 The script does three things:
 
 1. `swift build -c release` compiles the program into one executable file.
-2. The script puts the executable in an app bundle, `build/Clock.app`, and writes the bundle's `Info.plist`. The plist sets the bundle identifier `com.crespire.clock`, the minimum macOS version, and `LSUIElement`, which makes the app a menu bar app with no Dock icon.
+2. The script puts the executable in an app bundle, `build/Menu Clock.app`, and writes the bundle's `Info.plist`. The plist sets the bundle identifier `com.crespire.menuclock`, the minimum macOS version, and `LSUIElement`, which makes the app a menu bar app with no Dock icon.
 3. `codesign --sign -` gives the bundle an ad-hoc signature, so that macOS opens the app on the Mac that built it.
 
 The bundle has this layout:
 
 ```
-build/Clock.app/
+build/Menu Clock.app/
 └── Contents/
     ├── Info.plist
-    └── MacOS/Clock
+    └── MacOS/MenuClock
 ```
 
 ## Install
 
 1. Run `./scripts/bundle.sh`.
-2. Copy `build/Clock.app` into `/Applications`.
-3. Open `/Applications/Clock.app`.
+2. Copy `build/Menu Clock.app` into `/Applications`.
+3. Open `/Applications/Menu Clock.app`.
 4. To open the app at login, choose Open at Login from the clock's menu. The app then shows in System Settings → General → Login Items. macOS records the app's path, so do this after the copy into `/Applications`, not from `build/`.
 
 ## Update
 
-1. Quit Clock from its menu (⌘Q).
+1. Quit Menu Clock from its menu (⌘Q).
 2. Run `./scripts/bundle.sh`.
-3. Copy `build/Clock.app` into `/Applications` and replace the old copy.
-4. Open `/Applications/Clock.app`.
+3. Copy `build/Menu Clock.app` into `/Applications` and replace the old copy.
+4. Open `/Applications/Menu Clock.app`.
 
 ## Position in the menu bar
 
-Hold ⌘ and drag the clock to a new position. macOS keeps the position after a quit or a restart. The system clock always stays at the right end of the menu bar, with Control Center to its left, so the closest position for Clock is to the left of Control Center. To remove system icons between the two clocks, drag them off the menu bar with ⌘ held, or set them to "Don't Show in Menu Bar" in System Settings → Control Center.
+Hold ⌘ and drag the clock to a new position. macOS keeps the position after a quit or a restart. The system clock always stays at the right end of the menu bar, with Control Center to its left, so the closest position for Menu Clock is to the left of Control Center. To remove system icons between the two clocks, drag them off the menu bar with ⌘ held, or set them to "Don't Show in Menu Bar" in System Settings → Control Center.
 
 ## Settings
 
-The app keeps the time zone choice in `~/Library/Preferences/com.crespire.clock.plist`. To remove the app and its settings:
+The app keeps the time zone choice in `~/Library/Preferences/com.crespire.menuclock.plist`. To remove the app and its settings:
 
 ```sh
-rm -rf /Applications/Clock.app
-defaults delete com.crespire.clock
+rm -rf "/Applications/Menu Clock.app"
+defaults delete com.crespire.menuclock
 ```
 
 ## Limits

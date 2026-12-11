@@ -2,9 +2,9 @@
 import PackageDescription
 
 let package = Package(
-    name: "Clock",
+    name: "MenuClock",
     platforms: [.macOS(.v13)],
     targets: [
-        .executableTarget(name: "Clock")
+        .executableTarget(name: "MenuClock")
     ]
 )

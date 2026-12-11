@@ -97,7 +97,7 @@ final class ClockController: NSObject {
         login.target = self
         login.state = SMAppService.mainApp.status == .enabled ? .on : .off
         menu.addItem(login)
-        menu.addItem(NSMenuItem(title: "Quit Clock", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
+        menu.addItem(NSMenuItem(title: "Quit Menu Clock", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
         return menu
     }
 
