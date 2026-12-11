@@ -43,7 +43,7 @@ build/Clock.app/
 1. Run `./scripts/bundle.sh`.
 2. Copy `build/Clock.app` into `/Applications`.
 3. Open `/Applications/Clock.app`.
-4. To open the app at login, add it in System Settings → General → Login Items.
+4. To open the app at login, choose Open at Login from the clock's menu. The app then shows in System Settings → General → Login Items. macOS records the app's path, so do this after the copy into `/Applications`, not from `build/`.
 
 ## Update
 

@@ -1,4 +1,5 @@
 import AppKit
+import ServiceManagement
 
 /// Owns the status item: shows the time in the chosen zone and the menu that chooses it.
 @MainActor
@@ -92,6 +93,10 @@ final class ClockController: NSObject {
         }
 
         menu.addItem(.separator())
+        let login = NSMenuItem(title: "Open at Login", action: #selector(toggleOpenAtLogin(_:)), keyEquivalent: "")
+        login.target = self
+        login.state = SMAppService.mainApp.status == .enabled ? .on : .off
+        menu.addItem(login)
         menu.addItem(NSMenuItem(title: "Quit Clock", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
         return menu
     }
@@ -106,6 +111,22 @@ final class ClockController: NSObject {
 
     @objc private func selectZone(_ sender: NSMenuItem) {
         zoneIdentifier = sender.representedObject as? String
+    }
+
+    /// Registers the bundle that runs now, so move the app to /Applications first:
+    /// macOS records the app's path, and a later move or rebuild elsewhere breaks the item.
+    /// Under `swift run` there is no bundle, and the call fails.
+    @objc private func toggleOpenAtLogin(_ sender: NSMenuItem) {
+        do {
+            if SMAppService.mainApp.status == .enabled {
+                try SMAppService.mainApp.unregister()
+            } else {
+                try SMAppService.mainApp.register()
+            }
+        } catch {
+            NSAlert(error: error).runModal()
+        }
+        statusItem.menu = buildMenu()
     }
 
     /// Groups "Europe/Paris" under "Europe". Identifiers without a region
