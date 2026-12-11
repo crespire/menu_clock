@@ -23,11 +23,12 @@ This runs the program without the app bundle. The clock appears in the menu bar 
 ./scripts/bundle.sh
 ```
 
-The script does three things:
+The script does four things:
 
 1. `swift build -c release` compiles the program into one executable file.
 2. The script puts the executable in an app bundle, `build/Menu Clock.app`, and writes the bundle's `Info.plist`. The plist sets the bundle identifier `com.crespire.menuclock`, the minimum macOS version, and `LSUIElement`, which makes the app a menu bar app with no Dock icon.
-3. `codesign --sign -` gives the bundle an ad-hoc signature, so that macOS opens the app on the Mac that built it.
+3. `sips` scales `assets/AppIcon.png`, the 1024-pixel icon master, to each size an icon needs, and `iconutil` puts them in `AppIcon.icns`. To change the icon, replace the PNG and build again.
+4. `codesign --sign -` gives the bundle an ad-hoc signature, so that macOS opens the app on the Mac that built it.
 
 The bundle has this layout:
 
@@ -35,7 +36,8 @@ The bundle has this layout:
 build/Menu Clock.app/
 └── Contents/
     ├── Info.plist
-    └── MacOS/MenuClock
+    ├── MacOS/MenuClock
+    └── Resources/AppIcon.icns
 ```
 
 ## Install
@@ -69,8 +71,6 @@ defaults delete com.crespire.menuclock
 
 - **Other Macs block the app.** The ad-hoc signature does not identify a developer, so macOS refuses to open a downloaded copy. To share the app, sign it with an Apple Developer ID and notarize it with Apple.
 - **Apple silicon only.** The script builds for arm64. To build one app for Apple silicon and Intel Macs, add `--arch arm64 --arch x86_64` to both `swift build` commands in `scripts/bundle.sh`.
-- **No app icon.** Finder and Login Items show a generic icon.
-
 ## Notes on UTC
 
 The UTC menu item uses the time zone identifier `Etc/UTC`. Foundation changes the identifier `UTC` to `GMT`, and the clock would then show "GMT". Both are a fixed offset of zero with no summer time, so the time is the same; only the label differs. `Europe/London` is different: it shows "GMT" in winter and "BST", one hour ahead, in summer.
